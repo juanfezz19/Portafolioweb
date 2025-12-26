@@ -1,0 +1,131 @@
+<div class="contact-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1 class="main-title">Contacto</h1>
+    <p class="subtitle">
+      ¿Tienes un proyecto en mente o simplemente quieres conectar? 
+      No dudes en contactarme a través de cualquiera de estos medios.
+    </p>
+  </div>
+
+  <!-- Contact Cards Grid -->
+  <div class="contact-grid">
+    <!-- WhatsApp Card -->
+    <a 
+      [href]="contactMethods.whatsapp.link" 
+      target="_blank"
+      class="contact-card whatsapp"
+    >
+      <div class="card-icon">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <h3 class="card-title">{{ contactMethods.whatsapp.title }}</h3>
+      <p class="card-description">{{ contactMethods.whatsapp.description }}</p>
+      <div class="card-info">
+        <i class="fas fa-phone"></i>
+        <span>{{ contactMethods.whatsapp.display }}</span>
+      </div>
+      <div class="card-action">
+        <span>Enviar mensaje</span>
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- Email Card -->
+    <a 
+      [href]="contactMethods.email.link"
+      class="contact-card email"
+    >
+      <div class="card-icon">
+        <i class="fas fa-envelope"></i>
+      </div>
+      <h3 class="card-title">{{ contactMethods.email.title }}</h3>
+      <p class="card-description">{{ contactMethods.email.description }}</p>
+      <div class="card-info">
+        <i class="fas fa-at"></i>
+        <span>{{ contactMethods.email.display }}</span>
+      </div>
+      <div class="card-action">
+        <span>Enviar correo</span>
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- GitHub Card -->
+    <a 
+      [href]="contactMethods.github.link" 
+      target="_blank"
+      class="contact-card github"
+    >
+      <div class="card-icon">
+        <i class="fab fa-github"></i>
+      </div>
+      <h3 class="card-title">{{ contactMethods.github.title }}</h3>
+      <p class="card-description">{{ contactMethods.github.description }}</p>
+      <div class="card-info">
+        <i class="fas fa-code"></i>
+        <span>{{ contactMethods.github.display }}</span>
+      </div>
+      <div class="card-action">
+        <span>Ver perfil</span>
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- LinkedIn Card -->
+    <a 
+      [href]="contactMethods.linkedin.link" 
+      target="_blank"
+      class="contact-card linkedin"
+    >
+      <div class="card-icon">
+        <i class="fab fa-linkedin"></i>
+      </div>
+      <h3 class="card-title">{{ contactMethods.linkedin.title }}</h3>
+      <p class="card-description">{{ contactMethods.linkedin.description }}</p>
+      <div class="card-info">
+        <i class="fas fa-briefcase"></i>
+        <span>{{ contactMethods.linkedin.display }}</span>
+      </div>
+      <div class="card-action">
+        <span>Conectar</span>
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </a>
+  </div>
+
+  <!-- Additional Info Section -->
+  <div class="info-section">
+    <div class="info-card">
+      <i class="fas fa-clock"></i>
+      <h3>Disponibilidad</h3>
+      <p>Respondo mensajes de lunes a viernes, usualmente en menos de 24 horas</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-map-marker-alt"></i>
+      <h3>Ubicación</h3>
+      <p>Cali, Valle del Cauca, Colombia</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-handshake"></i>
+      <h3>Colaboraciones</h3>
+      <p>Abierto a nuevos proyectos y oportunidades de colaboración</p>
+    </div>
+  </div>
+
+  <!-- Social Links Footer -->
+  <div class="social-footer">
+    <p class="footer-text">También puedes encontrarme en:</p>
+    <div class="social-links">
+      <a 
+        *ngFor="let social of socialLinks"
+        [href]="social.link" 
+        target="_blank"
+        class="social-link"
+        [title]="social.name"
+      >
+        <i [class]="social.icon"></i>
+      </a>
+    </div>
+  </div>
+</div>

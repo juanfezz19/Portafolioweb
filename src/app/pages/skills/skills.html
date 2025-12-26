@@ -1,0 +1,68 @@
+<div class="skills-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1 class="main-title">Habilidades</h1>
+    <p class="subtitle">
+      Desarrollador web proactivo y orientado al éxito, siempre buscando dar el 101% en cada proyecto.
+      Me apasiona crear experiencias web excepcionales y estoy en constante aprendizaje.
+    </p>
+  </div>
+
+  <!-- Technical Skills -->
+  <div class="skills-section">
+    <h2 class="section-title">Habilidades Técnicas</h2>
+    <div class="skills-grid">
+      <div 
+        *ngFor="let skill of technicalSkills" 
+        class="skill-card"
+        [style.animation-delay.ms]="skill.delay"
+      >
+        <div class="skill-icon">
+          <i [class]="skill.icon"></i>
+        </div>
+        <h3 class="skill-name">{{ skill.name }}</h3>
+        <div class="progress-bar">
+          <div 
+            class="progress-fill" 
+            [style.width.%]="skill.level"
+            [style.animation-delay.ms]="skill.delay + 200"
+          ></div>
+        </div>
+        <span class="skill-level">{{ skill.level }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Skills -->
+  <div class="skills-section">
+    <h2 class="section-title">Habilidades Personales</h2>
+    <div class="soft-skills-grid">
+      <div 
+        *ngFor="let skill of softSkills" 
+        class="soft-skill-card"
+        [style.animation-delay.ms]="skill.delay"
+      >
+        <div class="soft-skill-icon">
+          <i [class]="skill.icon"></i>
+        </div>
+        <h3 class="soft-skill-name">{{ skill.name }}</h3>
+        <p class="soft-skill-description">{{ skill.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools & Technologies -->
+  <div class="skills-section">
+    <h2 class="section-title">Herramientas & Tecnologías</h2>
+    <div class="tools-container">
+      <div 
+        *ngFor="let tool of tools" 
+        class="tool-badge"
+        [style.animation-delay.ms]="tool.delay"
+      >
+        <i [class]="tool.icon"></i>
+        <span>{{ tool.name }}</span>
+      </div>
+    </div>
+  </div>
+</div>

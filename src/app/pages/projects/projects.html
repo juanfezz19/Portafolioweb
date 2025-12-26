@@ -1,0 +1,109 @@
+<div class="projects-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1 class="main-title">Proyectos</h1>
+    <p class="subtitle">
+      Una muestra de los proyectos en los que he trabajado, aplicando las mejores prácticas de desarrollo web.
+    </p>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="projects-grid">
+    <div 
+      *ngFor="let project of projects" 
+      class="project-card"
+      [style.animation-delay.ms]="project.delay"
+    >
+      <!-- Project Image Gallery -->
+      <div class="image-gallery">
+        <div class="main-image">
+          <img [src]="project.images[currentImageIndex[project.id]]" [alt]="project.title">
+          <div class="image-overlay">
+            <div class="overlay-content">
+              <button 
+                *ngFor="let tech of project.technologies" 
+                class="tech-badge"
+              >
+                {{ tech }}
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Image Navigation -->
+        <div class="image-navigation" *ngIf="project.images.length > 1">
+          <button 
+            class="nav-btn prev-btn" 
+            (click)="previousImage(project.id)"
+            [disabled]="currentImageIndex[project.id] === 0"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="image-dots">
+            <span 
+              *ngFor="let img of project.images; let i = index"
+              class="dot"
+              [class.active]="currentImageIndex[project.id] === i"
+              (click)="goToImage(project.id, i)"
+            ></span>
+          </div>
+          <button 
+            class="nav-btn next-btn" 
+            (click)="nextImage(project.id)"
+            [disabled]="currentImageIndex[project.id] === project.images.length - 1"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Info -->
+      <div class="project-info">
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-description">{{ project.description }}</p>
+        
+        <!-- Features -->
+        <div class="features-section">
+          <h4 class="features-title">Características:</h4>
+          <ul class="features-list">
+            <li *ngFor="let feature of project.features">
+              <i class="fas fa-check-circle"></i>
+              <span>{{ feature }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <a 
+            [href]="project.demoUrl" 
+            target="_blank" 
+            class="btn btn-primary"
+            *ngIf="project.demoUrl"
+          >
+            <i class="fas fa-external-link-alt"></i>
+            Ver Demo
+          </a>
+          <a 
+            [href]="project.githubUrl" 
+            target="_blank" 
+            class="btn btn-secondary"
+            *ngIf="project.githubUrl"
+          >
+            <i class="fab fa-github"></i>
+            Ver Código
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coming Soon Section -->
+  <div class="coming-soon">
+    <div class="coming-soon-card">
+      <i class="fas fa-rocket"></i>
+      <h3>Más proyectos próximamente</h3>
+      <p>Constantemente trabajo en nuevos proyectos para ampliar mi portafolio</p>
+    </div>
+  </div>
+</div>

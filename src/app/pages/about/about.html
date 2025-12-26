@@ -1,0 +1,151 @@
+<!-- about.component.html -->
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    
+    <!-- Header -->
+    <div class="text-center mb-16 animate-fade-in-up">
+      <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">
+        Sobre <span class="text-indigo-400">mí</span>
+      </h1>
+      <div class="w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid lg:grid-cols-2 gap-12 items-start mb-20">
+      
+      <!-- Left Side - Image and Quick Info -->
+      <div class="animate-fade-in-up animation-delay-200">
+        <div class="relative">
+          <!-- Glow effect -->
+          <div class="absolute inset-0 bg-indigo-600/20 blur-3xl rounded-full"></div>
+          
+          <!-- Profile Card -->
+          <div class="relative bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8">
+            <!-- Profile Image -->
+            <div class="w-full aspect-square bg-slate-700/50 rounded-xl mb-6 overflow-hidden">
+              <img src="assets/img1.jpg" alt="Juan Martinez" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-slate-700/30 rounded-lg p-4 text-center hover:bg-slate-700/50 transition-all duration-300">
+                <div class="text-3xl font-bold text-indigo-400 mb-1">2+</div>
+                <div class="text-sm text-slate-400">Años de experiencia</div>
+              </div>
+              <div class="bg-slate-700/30 rounded-lg p-4 text-center hover:bg-slate-700/50 transition-all duration-300">
+                <div class="text-3xl font-bold text-indigo-400 mb-1">50+</div>
+                <div class="text-sm text-slate-400">Proyectos completados</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative elements -->
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-600/10 rounded-full blur-2xl animate-pulse"></div>
+          <div class="absolute -bottom-10 -left-10 w-60 h-60 bg-purple-600/10 rounded-full blur-3xl animate-pulse animation-delay-400"></div>
+        </div>
+      </div>
+
+      <!-- Right Side - About Text -->
+      <div class="space-y-6 animate-fade-in-up animation-delay-400">
+        <div class="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-xl p-8">
+          <h2 class="text-2xl font-bold text-white mb-6">¿Quién soy?</h2>
+          
+          <div class="space-y-4 text-slate-300 leading-relaxed">
+            <p>
+              Soy un joven desarrollador apasionado por la programación, 
+              siempre motivado por aprender y mejorar cada día. Aunque 
+              mi experiencia profesional aún es corta, me caracterizo por 
+              ser responsable, autodidacta y por adaptarme rápidamente a 
+              nuevas tecnologías y entornos de trabajo.
+            </p>
+            
+            <p>
+              Disfruto construir interfaces modernas, rápidas y funcionales, 
+              así como desarrollar proyectos que integren tanto frontend 
+              como backend. Me apasiona resolver problemas, optimizar 
+              procesos y crear experiencias de usuario que se sientan 
+              profesionales y bien diseñadas.
+            </p>
+
+            <p>
+              Mi enfoque se centra en escribir código limpio, mantenible y 
+              escalable, siempre buscando las mejores prácticas y manteniéndome 
+              actualizado con las últimas tendencias del desarrollo web.
+            </p>
+          </div>
+        </div>
+
+        <!-- Call to Action Card -->
+        <div class="bg-gradient-to-r from-indigo-600/20 to-purple-600/20 border border-indigo-500/30 rounded-xl p-6">
+          <p class="text-slate-300 mb-4">
+            ¿Interesado en trabajar juntos o conocer más sobre mis proyectos?
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button 
+              (click)="navigateToProjects()"
+              class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105"
+            >
+              Ver Proyectos
+            </button>
+            <button 
+              (click)="navigateToContact()"
+              class="px-6 py-3 bg-slate-700/50 hover:bg-slate-700 text-white font-semibold rounded-lg border border-slate-600/50 hover:border-indigo-500/50 transition-all duration-300"
+            >
+              Contáctame
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Technologies Section -->
+    <div class="mb-20 animate-fade-in-up animation-delay-600">
+      <h2 class="text-3xl font-bold text-white text-center mb-8">
+        Tecnologías que manejo
+      </h2>
+      
+      <div class="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-xl p-8">
+        <div class="flex flex-wrap justify-center gap-3">
+          <span 
+            *ngFor="let tech of technologies"
+            class="px-5 py-3 bg-slate-700/50 border border-slate-600/50 rounded-lg text-slate-300 font-medium hover:border-indigo-500/50 hover:text-indigo-400 hover:bg-slate-700 transition-all duration-300 transform hover:scale-105"
+          >
+            {{ tech }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Breakdown -->
+    <div class="animate-fade-in-up animation-delay-800">
+      <h2 class="text-3xl font-bold text-white text-center mb-8">
+        Habilidades por categoría
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div 
+          *ngFor="let skill of skills"
+          class="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-xl p-6 hover:border-indigo-500/50 transition-all duration-300 hover:transform hover:scale-105"
+        >
+          <h3 class="text-xl font-semibold text-indigo-400 mb-4 flex items-center">
+            <span class="w-2 h-2 bg-indigo-400 rounded-full mr-3"></span>
+            {{ skill.category }}
+          </h3>
+          <ul class="space-y-2">
+            <li 
+              *ngFor="let item of skill.items"
+              class="text-slate-300 flex items-center"
+            >
+              <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
+              </svg>
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
